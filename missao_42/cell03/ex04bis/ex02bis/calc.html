@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change background Color</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Importação do jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font: 400 15px/1.8 "Lato", sans-serif;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+        }
+        .calcWrapper {
+            display: flex;
+            background-color: gray;
+        }
+        .select, .inputS, .outputS, .calcS {
+            width: 96px;
+            height: 48px;
+        }
+        .rowWrapper {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calcWrapper">
+            <div class="rowWrapper">
+                <input class="inputS" id="text1Id">
+
+                <select name="calc" class="select" id="operatorId">
+                    <option value="">--Please choose an option--</option>
+                    <option value="+">+</option>
+                    <option value="-">-</option>
+                    <option value="*">*</option>
+                    <option value="/">/</option>
+                    <option value="%">%</option>
+                </select>
+
+                <input class="outputS" id="text2Id">
+                <!-- Removido o onclick="handleOnClick()" para usar o listener do jQuery -->
+                <button class="calcS" id="btnCalc">Try me</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            
+            $('#btnCalc').click(function() {
+
+                const val1 = $('#text1Id').val();
+                const val2 = $('#text2Id').val();
+                const valorSel = $('#operatorId').val();
+
+                if(!valorSel){
+                    return
+                }
+
+                console.log(`valorSel`,valorSel)
+
+                const text1 = Number(val1);
+                const text2 = Number(val2);
+
+  
+                if (text1 >= 0 && text2 >= 0) {
+
+                     if(valorSel === "%" && text2 === 0){
+                        alert("It’s over 9000!")
+                         console.log("It’s over 9000!")
+                    }
+                    if(valorSel === "/" && text2 === 0){
+                        alert("It’s over 9000!")
+                        console.log("It’s over 9000!")
+                    }
+
+                    let resultado = 0;
+
+
+                     if(valorSel===`/`){
+                         resultado = Number(text1) / Number(text2)
+                    }
+                     if(valorSel===`+`){
+                         resultado = Number(text1)+ Number(text2)
+                    }
+                     if(valorSel===`-`){
+                         resultado = Number(text1)- Number(text2)
+                    }
+                     if(valorSel===`*`){
+                         resultado = Number(text1) * Number(text2)
+                    }
+                    if(valorSel===`%`){
+                         resultado = Number(text1) % Number(text2)
+                    }
+
+                    alert(resultado);
+                    console.log(resultado);
+
+                } else {
+                    alert("Error :(");
+                }
+            });
+
+            // Timer de 30 segundos
+            setInterval(function() {
+                alert("Please, use me...");
+            }, 11130000);
+        });
+    </script>
+</body>
+</html>

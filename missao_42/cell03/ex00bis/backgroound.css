@@ -1,0 +1,16 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font: 400 15px/1.8 "Lato", sans-serif;
+  color: black;
+}
+
+.container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+.button {
+  height: 48px;
+  width: 96px;
+}

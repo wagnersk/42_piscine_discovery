@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+ <head>
+      <title>Tab</title>
+      <meta charset="UTF-8"/>
+        <style>
+ 
+            body {
+              margin: 0; 
+              padding: 0;
+              display: grid;
+              grid-template-columns: auto auto;
+              flex-direction: column;
+              justify-content: center; 
+              align-items: center; 
+              min-height: 100vh;  
+            }
+            .tableWrapper{
+                border: 1px solid black;
+                border-collapse: collapse;
+
+            }
+            .flexWrapper {
+                display: flex;
+                justify-content: flex-start;
+                align-items: flex-start;
+            }
+
+            .firstCell {
+                height: 100px;
+                width: 300px;
+                background-color: green;
+            }
+
+            .secondCell {
+                background-color: pink ;
+                height: 100px;
+                width: 300px;
+            }
+            table {
+                border-collapse: collapse;  
+                border: 1px solid black;
+            }
+       
+                
+           
+    </style>
+</head>
+
+    <body>
+        <table class="tableWrapper">
+            <tr >
+            <td class="firstCell">firstCell</td>
+    
+            <td class="secondCell">secondCell</td>
+            </tr>
+         
+        </table>
+    </body>
+</html>

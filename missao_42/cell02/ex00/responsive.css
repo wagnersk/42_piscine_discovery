@@ -1,0 +1,21 @@
+            body {
+              margin: 0; 
+              padding: 0;
+              height: 100%;
+              min-width: 100vh;
+            }
+             table {
+                width: 100%;
+                min-height: 100vh
+            }
+       
+            .firstCell {
+                height: 100%;
+                width: 50%;
+                background-color: green;
+        }
+            .secondCell {
+                background-color: pink ;
+                height: 100%;
+                width: 50%;
+            }

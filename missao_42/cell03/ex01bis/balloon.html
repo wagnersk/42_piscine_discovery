@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Balloon</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font: 400 15px/1.8 "Lato", sans-serif;
+        }
+
+        .contentClass {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+
+        }
+
+        .balloon {
+            width: 200px;
+            height: 200px;
+            background-color: red;
+            overflow: hidden;
+            border-radius: 100px;
+
+        }
+
+
+        .buttonStyle {
+            border: 0;
+            background-color: transparent;
+        }c1r13s
+    </style>
+
+
+</head>
+
+<body>
+    <div class="contentClass">
+        <button class="buttonStyle" id="buttonId" onclick="getNextColor()">
+            <div style="width: 200px; height: 200px; background-color: red; overflow: hidden; border-radius: 100px;"
+                id="balloonId"></div>
+        </button>
+    </div>
+    <script>
+        const ballonElement = document.getElementById('balloonId');
+        ballonElement.addEventListener("mouseout", handleMouseOut);
+
+
+
+        const colors = ["red", "green", "blue"]; 
+
+        function getNextColor() {
+            const getColorFromBallon = ballonElement.style.backgroundColor
+            const indexBalloon = colors.findIndex(item => item === getColorFromBallon)
+
+            const ballonWidth = ballonElement.style.width.split(`p`) 
+  
+            const ballonHeight = ballonElement.style.height.split(`p`)
+            const ballonRadius = ballonElement.style.borderRadius.split(`p`)
+
+            const getNextColor = indexBalloon >= colors.length - 1 ? colors[0] : colors[indexBalloon + 1]
+
+            if (Number(ballonWidth[0]) >= 420) {
+                ballonElement.style.backgroundColor = getNextColor
+                ballonElement.style.width = `200px`
+                ballonElement.style.height = `200px`
+                ballonElement.style.borderRadius = `100px`
+                return
+            }
+            const newBallonWidth = Number(ballonWidth[0]) + 5
+            const newBallonHeight = Number(ballonHeight[0]) + 5
+            const newBallonBorderRadius = Number(ballonRadius[0]) + 2.5
+
+            ballonElement.style.backgroundColor = getNextColor
+            ballonElement.style.width = `${newBallonWidth}px` 
+            ballonElement.style.height = `${newBallonHeight}px`
+            ballonElement.style.borderRadius = `${newBallonBorderRadius}px`
+        }
+
+        function getLastColor() {
+            const getColorFromBallon = ballonElement.style.backgroundColor
+            const indexBalloon = colors.findIndex(v => v === getColorFromBallon)
+
+            const getNextColor = indexBalloon === 0 ? colors[colors.length - 1] : colors[indexBalloon - 1]
+
+            ballonElement.style.backgroundColor = getNextColor
+        }
+
+
+        function handleMouseOut() {
+            const value = ballonElement.style.width
+
+            const ballonWidth = ballonElement.style.width.split(`p`)
+            const ballonHeight = ballonElement.style.height.split(`p`)
+            const ballonRadius = ballonElement.style.borderRadius.split(`p`)
+
+            const oldBallonWidth = Number(ballonWidth[0]) - 5
+            const oldBallonHeight = Number(ballonHeight[0]) - 5
+            const oldBallonRadius = Number(ballonRadius[0]) - 2.5
+
+
+
+            if (oldBallonWidth > 200) {
+                auxWidth = ballonElement.style.width
+                auxHeight = ballonElement.style.height
+                auxRadius = ballonElement.style.borderRadius
+
+
+                ballonElement.style.width = auxWidth - 5
+                ballonElement.style.height = auxHeight - 5
+                ballonElement.style.borderRadius = auxRadius - 2.5
+
+                ballonElement.style.width = `${oldBallonWidth}px`
+                ballonElement.style.height = `${oldBallonHeight}px`
+                ballonElement.style.borderRadius = `${oldBallonRadius}px`
+
+                getLastColor()
+            }
+        }
+
+
+
+    </script>
+</body>
+
+</html>

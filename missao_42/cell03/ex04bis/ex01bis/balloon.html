@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Balloon - jQuery Version</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        body, html { 
+            height: 100%;
+            margin: 0; 
+            font: 400 15px/1.8 "Lato", sans-serif;
+         }
+        .contentClass { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100%; 
+        }
+        .buttonStyle { 
+            border: 0; 
+            background-color: transparent; cursor: pointer; 
+        }
+        #balloonId { 
+            width: 200px; height: 200px; background-color: red; 
+            overflow: hidden; border-radius: 100px; transition: all 0.1s; 
+        }
+    </style>
+</head>
+<body>
+    <div class="contentClass">
+        <button class="buttonStyle" id="buttonId">
+            <div id="balloonId"></div>
+        </button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            const $balloon = $('#balloonId');
+            const colors = ["red", "green", "blue"];
+
+            $('#buttonId').on('click', function() {
+                getNextColor();
+            });
+
+            $balloon.on('mouseleave', function() {
+                handleMouseOut();
+            });
+
+            function getNextColor() {
+                let currentWidth = parseInt($balloon.css('width'));
+                let currentColor = $balloon.css('background-color');
+                
+                let colorMap = { "rgb(255, 0, 0)": "red", "rgb(0, 128, 0)": "green", "rgb(0, 0, 255)": "blue" };
+                let colorName = colorMap[currentColor] || currentColor;
+                
+                let currentIndex = colors.indexOf(colorName);
+                let nextColor = currentIndex >= colors.length - 1 ? colors[0] : colors[currentIndex + 1];
+
+                if (currentWidth >= 420) {
+                    $balloon.css({
+                        'background-color': nextColor,
+                        'width': '200px',
+                        'height': '200px',
+                        'border-radius': '100px'
+                    });
+                    return;
+                }
+
+                $balloon.css({
+                    'background-color': nextColor,
+                    'width': (currentWidth + 5) + 'px',currentColor,
+                    'height': (currentWidth + 5) + 'px',
+                    'border-radius': (parseInt($balloon.css('border-radius')) + 2.5) + 'px'
+                });
+            }
+
+            function handleMouseOut() {
+                let currentWidth = parseInt($balloon.css('width'));
+                
+                if (currentWidth > 200) {
+                    let currentHeight = parseInt($balloon.css('height'));
+                    let currentRadius = parseFloat($balloon.css('border-radius'));
+
+                    $balloon.css({
+                        'width': (currentWidth - 5) + 'px',
+                        'height': (currentHeight - 5) + 'px',
+                        'border-radius': (currentRadius - 2.5) + 'px'
+                    });
+                    getLastColor();
+                }
+            }
+
+            function getLastColor() {
+                let currentColor = $balloon.css('background-color');
+                let colorMap = { "rgb(255, 0, 0)": "red", "rgb(0, 128, 0)": "green", "rgb(0, 0, 255)": "blue" };
+                let colorName = colorMap[currentColor] || currentColor;
+                
+                let currentIndex = colors.indexOf(colorName);
+                let prevColor = currentIndex <= 0 ? colors[colors.length - 1] : colors[currentIndex - 1];
+
+                $balloon.css('background-color', prevColor);
+            }
+        });
+    </script>
+</body>
+</html>
